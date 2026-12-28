@@ -1,0 +1,176 @@
+erDiagram
+    Universiteler {
+        INT UniversiteID PK
+        NVARCHAR_150 UniversiteAdi UK
+    }
+    Bolumler {
+        INT BolumID PK
+        INT UniversiteID FK
+        NVARCHAR_150 BolumAdi
+    }
+    Binalar {
+        INT BinaID PK
+        NVARCHAR_50 BinaAdi UK
+        CHAR_1 BinaTuru
+        NVARCHAR_250 Adres
+        BIT AktifMi
+    }
+    UcretTarifeleri {
+        INT TarifeID PK
+        NVARCHAR_60 TarifeAdi UK
+        DECIMAL_10_2 AylikUcret
+        NVARCHAR_200 Aciklama
+    }
+    Gorevler {
+        INT GorevID PK
+        NVARCHAR_60 GorevAdi UK
+        NVARCHAR_200 Aciklama
+    }
+    Personeller {
+        INT PersonelID PK
+        CHAR_11 TCKimlikNo UK
+        NVARCHAR_50 Ad
+        NVARCHAR_50 Soyad
+        VARCHAR_15 Telefon
+        VARCHAR_100 Eposta UK
+        DATE IseGirisTarihi
+        BIT AktifMi
+    }
+    PersonelGorevleri {
+        INT PersonelGorevID PK
+        INT PersonelID FK
+        INT GorevID FK
+        INT BinaID FK
+        VARCHAR_10 Vardiya
+        DATE BaslangicTarihi
+        DATE BitisTarihi
+    }
+    Ogrenciler {
+        INT OgrenciID PK
+        VARCHAR_20 OgrenciNo UK
+        CHAR_11 TCKimlikNo UK
+        NVARCHAR_50 Ad
+        NVARCHAR_50 Soyad
+        CHAR_1 Cinsiyet
+        DATE DogumTarihi
+        VARCHAR_15 Telefon
+        VARCHAR_100 Eposta UK
+        INT BolumID FK
+        TINYINT Sinif
+        NVARCHAR_100 VeliAdSoyad
+        VARCHAR_15 VeliTelefon
+        DATE KayitTarihi
+        BIT AktifMi
+    }
+    Odalar {
+        INT OdaID PK
+        INT BinaID FK
+        VARCHAR_10 OdaNo
+        TINYINT Kat
+        TINYINT Kapasite
+        INT TarifeID FK
+        BIT AktifMi
+    }
+    Yataklar {
+        INT YatakID PK
+        INT OdaID FK
+        TINYINT YatakNo
+        VARCHAR_10 Durum
+    }
+    Konaklamalar {
+        INT KonaklamaID PK
+        INT OgrenciID FK
+        INT YatakID FK
+        DATE GirisTarihi
+        DATE CikisTarihi
+        NVARCHAR_200 Aciklama
+    }
+    OdaDegisiklikleri {
+        INT DegisiklikID PK
+        INT EskiKonaklamaID FK, UK
+        INT YeniKonaklamaID FK, UK
+        DATETIME2_0 DegisiklikTarihi
+        NVARCHAR_200 Neden
+        INT IslemYapanPersonelID FK
+    }
+    Borclar {
+        INT BorcID PK
+        INT KonaklamaID FK
+        DATE Donem
+        DECIMAL_10_2 Tutar
+        DATE SonOdemeTarihi
+        VARCHAR_10 Durum
+    }
+    Odemeler {
+        INT OdemeID PK
+        INT BorcID FK
+        DECIMAL_10_2 Tutar
+        DATETIME2_0 OdemeTarihi
+        VARCHAR_12 OdemeYontemi
+        VARCHAR_20 MakbuzNo UK
+        INT AlanPersonelID FK
+    }
+    Izinler {
+        INT IzinID PK
+        INT OgrenciID FK
+        VARCHAR_12 IzinTuru
+        DATETIME2_0 BaslangicTarihi
+        DATETIME2_0 BitisTarihi
+        NVARCHAR_200 Neden
+        VARCHAR_12 Durum
+        DATETIME2_0 TalepTarihi
+        INT OnaylayanPersonelID FK
+    }
+    GirisCikis {
+        INT HareketID PK
+        INT OgrenciID FK
+        VARCHAR_5 HareketTuru
+        DATETIME2_0 HareketZamani
+        INT IzinID FK
+        INT KaydedenPersonelID FK
+        NVARCHAR_200 Aciklama
+    }
+    AyrilmaKayitlari {
+        INT AyrilmaID PK
+        INT KonaklamaID FK, UK
+        DATE AyrilmaTarihi
+        VARCHAR_15 AyrilmaNedeni
+        NVARCHAR_250 Aciklama
+        BIT OdaTeslimEdildiMi
+        INT IslemYapanPersonelID FK
+    }
+    IslemGecmisi {
+        BIGINT LogID PK
+        NVARCHAR_128 TabloAdi
+        INT KayitID
+        VARCHAR_6 IslemTuru
+        NVARCHAR_500 Aciklama
+        NVARCHAR_MAX EskiDeger
+        NVARCHAR_MAX YeniDeger
+        DATETIME2_0 IslemZamani
+        NVARCHAR_128 KullaniciAdi
+    }
+
+    Universiteler ||--o{ Bolumler : "UniversiteID"
+    Personeller ||--o{ PersonelGorevleri : "PersonelID"
+    Gorevler ||--o{ PersonelGorevleri : "GorevID"
+    Binalar ||--o{ PersonelGorevleri : "BinaID"
+    Bolumler ||--o{ Ogrenciler : "BolumID"
+    Binalar ||--o{ Odalar : "BinaID"
+    UcretTarifeleri ||--o{ Odalar : "TarifeID"
+    Odalar ||--o{ Yataklar : "OdaID"
+    Ogrenciler ||--o{ Konaklamalar : "OgrenciID"
+    Yataklar ||--o{ Konaklamalar : "YatakID"
+    Konaklamalar ||--o| OdaDegisiklikleri : "EskiKonaklamaID"
+    Konaklamalar ||--o| OdaDegisiklikleri : "YeniKonaklamaID"
+    Personeller ||--o{ OdaDegisiklikleri : "IslemYapanPersonelID"
+    Konaklamalar ||--o{ Borclar : "KonaklamaID"
+    Borclar ||--o{ Odemeler : "BorcID"
+    Personeller ||--o{ Odemeler : "AlanPersonelID"
+    Ogrenciler ||--o{ Izinler : "OgrenciID"
+    Personeller |o--o{ Izinler : "OnaylayanPersonelID"
+    Ogrenciler ||--o{ GirisCikis : "OgrenciID"
+    Izinler |o--o{ GirisCikis : "IzinID"
+    Personeller ||--o{ GirisCikis : "KaydedenPersonelID"
+    Konaklamalar ||--o| AyrilmaKayitlari : "KonaklamaID"
+    Personeller ||--o{ AyrilmaKayitlari : "IslemYapanPersonelID"

@@ -1,0 +1,100 @@
+﻿TestNo;Grup;Senaryo;Tur;Beklenen
+T01;Öğrenci;Geçerli öğrenci ekleme (usp_OgrenciEkle);Başarılı;"1 kayıt; AktifMi=1"
+T02;Öğrenci;Aynı T.C. kimlik numarasıyla ikinci öğrenci (prosedür);Hatalı;Hata 51002
+T03;Öğrenci;Geçersiz T.C. kimlik numarası (11 haneli değil);Hatalı;Hata 51001
+T04;Öğrenci;Geçersiz cinsiyet değeriyle doğrudan INSERT (CHECK kısıtı);Hatalı;Hata 547
+T05;Öğrenci;Aynı T.C. ile doğrudan INSERT (UNIQUE kısıtı);Hatalı;Hata 2627
+T06;Öğrenci;Var olmayan bölümle öğrenci ekleme;Hatalı;Hata 51005
+T07;Öğrenci;Öğrenci güncelleme ve işlem geçmişi kaydı (usp_OgrenciGuncelle + trigger);Başarılı;05059990000|1
+T08;Öğrenci;Yurtta olmayan öğrenciyi pasifleştirme (usp_OgrenciPasifle);Başarılı;0
+T09;Öğrenci;Yurtta kalan öğrenciyi pasifleştirme;Hatalı;Hata 51008
+T10;Öğrenci;DELETE komutu fiziksel silme yerine pasifleştirir (INSTEAD OF DELETE);Başarılı;1|0|1
+T11;Öğrenci;Yurtta kalan öğrenciyi DELETE ile silme;Hatalı;Hata 52030
+T12;Öğrenci;Yurtta kalan öğrenciyi UPDATE ile pasifleştirme;Hatalı;Hata 52032
+T13;Öğrenci;Yurtta kalan öğrencinin cinsiyetini değiştirme;Hatalı;Hata 52031
+T14;Yerleştirme;Başarılı yerleştirme: Tuna -> B202 yatak 1 (yatak Dolu, ilk ay borcu açılır);Başarılı;Dolu|1|3200.00
+T15;Yerleştirme;Dolu yatağa yerleştirme (B101-1: Mehmet);Hatalı;Hata 51014
+T16;Yerleştirme;Kapasitesi dolu odaya yerleştirme (B201);Hatalı;Hata 51018
+T17;Yerleştirme;Kız öğrenciyi erkek binasına yerleştirme;Hatalı;Hata 51017
+T18;Yerleştirme;Bakımdaki yatağa yerleştirme (C102-4);Hatalı;Hata 51015
+T19;Yerleştirme;Pasif (mezun) öğrenciyi yerleştirme;Hatalı;Hata 51011
+T20;Yerleştirme;Zaten yurtta kalan öğrenciyi tekrar yerleştirme;Hatalı;Hata 51012
+T21;Yerleştirme;Var olmayan öğrenciyi yerleştirme;Hatalı;Hata 51010
+T22;Yerleştirme;Var olmayan yatağa yerleştirme;Hatalı;Hata 51013
+T23;Yerleştirme;Doğrudan INSERT: dolu yatağa ikinci aktif öğrenci (benzersiz indeks);Hatalı;Hata 2601
+T24;Yerleştirme;Doğrudan INSERT: cinsiyet-bina uyumsuzluğu (trigger);Hatalı;Hata 52003
+T25;Yerleştirme;Doğrudan INSERT: bakımdaki yatak (trigger);Hatalı;Hata 52002
+T26;Yerleştirme;Doğrudan INSERT: yatakta tarih çakışması (trigger);Hatalı;Hata 52005
+T27;Yerleştirme;Doğrudan INSERT: öğrencide tarih çakışması (trigger);Hatalı;Hata 52006
+T28;Yerleştirme;Konaklama kaydının yatağını doğrudan UPDATE ile değiştirme;Hatalı;Hata 52010
+T29;Yerleştirme;Kapanmış konaklamayı yeniden açma;Hatalı;Hata 52012
+T30;Yerleştirme;Konaklama kaydını silme (geçmiş korunur);Hatalı;Hata 52100
+T31;Oda değişikliği;Başarılı oda değişikliği: Mustafa B101-3 -> B102-3 (3 tablo birlikte);Başarılı;Bos|Dolu|1|1
+T32;Oda değişikliği;Dolu yatağa oda değişikliği;Hatalı;Hata 51023
+T33;Oda değişikliği;Aktif konaklaması olmayan öğrencinin oda değişikliği;Hatalı;Hata 51020
+T34;Oda değişikliği;Kız öğrenciyi erkek binasındaki yatağa taşıma;Hatalı;Hata 51025
+T35;Oda değişikliği;Aynı yatağa 'değişiklik';Hatalı;Hata 51024
+T36;Oda değişikliği;Pasif personelle oda değişikliği;Hatalı;Hata 51021
+T37;Oda değişikliği;Nedensiz oda değişikliği;Hatalı;Hata 51028
+T38;Oda değişikliği;Hatalı oda değişikliği hiçbir izi bırakmaz (atomiklik);Başarılı;12
+T39;Oda değişikliği;Tutarsız oda değişikliği kaydı (farklı öğrenciler, kapanmamış konaklama);Hatalı;Hata 52070
+T40;Ödeme;Kısmi ödeme sonra kalanı ödeme: Kismi -> Odendi (usp_OdemeAl + trigger);Başarılı;Kismi|Odendi|0.00
+T41;Ödeme;Negatif tutarlı ödeme (prosedür);Hatalı;Hata 51031
+T42;Ödeme;Var olmayan borca ödeme;Hatalı;Hata 51030
+T43;Ödeme;Kalan borçtan fazla ödeme (prosedür);Hatalı;Hata 51035
+T44;Ödeme;Tamamen ödenmiş borca ödeme;Hatalı;Hata 51034
+T45;Ödeme;Doğrudan INSERT: negatif ödeme (CHECK kısıtı);Hatalı;Hata 547
+T46;Ödeme;Doğrudan INSERT: var olmayan borç (FOREIGN KEY);Hatalı;Hata 547
+T47;Ödeme;Doğrudan INSERT: fazla ödeme (trigger);Hatalı;Hata 52020
+T48;Ödeme;Ödeme silinince borç durumu geri hesaplanır ve silme kaydedilir (DELETE trigger);Başarılı;Odenmedi|1
+T49;Ödeme;Ödeme tutarı güncellenince borç durumu yeniden hesaplanır (UPDATE trigger);Başarılı;Odendi
+T50;Ödeme;Sebepsiz ödeme silme (usp_OdemeSil);Hatalı;Hata 51037
+T51;Ödeme;Ödeme silme prosedürü (usp_OdemeSil);Başarılı;Odenmedi
+T52;Ödeme;Aylık borç oluşturma ve tekrarında çift kayıt açmama (usp_AylikBorcOlustur);Başarılı;13|0
+T53;Ödeme;Ayın ilk günü olmayan borç dönemi;Hatalı;Hata 51040
+T54;İzin;Geçerli izin talebi (usp_IzinOlustur): durum Beklemede;Başarılı;Beklemede
+T55;İzin;Bitişi başlangıçtan önce olan izin;Hatalı;Hata 51051
+T56;İzin;Yurtta kalmayan öğrenciye izin (prosedür);Hatalı;Hata 51050
+T57;İzin;Çakışan izin (Zeynep'in bekleyen izniyle);Hatalı;Hata 51053
+T58;İzin;Günlük izin iki güne yayılamaz;Hatalı;Hata 51054
+T59;İzin;Bekleyen izni onaylama (usp_IzinKararVer);Başarılı;Onaylandi|2
+T60;İzin;Reddedilmiş izni tekrar onaylama (prosedür);Hatalı;Hata 51061
+T61;İzin;Reddedilmiş izni doğrudan UPDATE ile onaylama (trigger);Hatalı;Hata 52042
+T62;İzin;Onaylayan personel olmadan onay (CHECK kısıtı);Hatalı;Hata 547
+T63;İzin;Doğrudan INSERT: yurtta kalmayan öğrenciye izin (trigger);Hatalı;Hata 52040
+T64;İzin;Doğrudan INSERT: çakışan izin (trigger);Hatalı;Hata 52041
+T65;Giriş-çıkış;Gündüz çıkışı (izin gerekmez);Başarılı;3
+T66;Giriş-çıkış;İzinsiz gece çıkışı (23:00-06:00);Hatalı;Hata 52052
+T67;Giriş-çıkış;Art arda iki çıkış kaydı;Hatalı;Hata 52051
+T68;Giriş-çıkış;Onaylı izinle gece çıkışı (Hakan, izin 11);Başarılı;3
+T69;Giriş-çıkış;Yurtta kalmayan öğrenci için hareket kaydı;Hatalı;Hata 51070
+T70;Giriş-çıkış;Giriş kaydına izin bağlama;Hatalı;Hata 52053
+T71;Giriş-çıkış;Pasif personelle hareket kaydı;Hatalı;Hata 51071
+T72;Ayrılma;Ödenmemiş borcu olan öğrencinin ayrılması (Oğuz);Hatalı;Hata 51084
+T73;Ayrılma;Odayı teslim etmeden ayrılma;Hatalı;Hata 51085
+T74;Ayrılma;Başarılı ayrılış: konaklama kapanır, yatak Bos olur (Ayşe);Başarılı;1|Bos|0
+T75;Ayrılma;Mezuniyet ayrılışında öğrenci pasifleşir (Elif);Başarılı;0
+T76;Ayrılma;Aktif konaklaması olmayan öğrencinin ayrılışı;Hatalı;Hata 51080
+T77;Ayrılma;Giriş tarihinden önceki ayrılma tarihi (prosedür);Hatalı;Hata 51083
+T78;Ayrılma;Doğrudan INSERT: kapanmış konaklama için ayrılma kaydı (trigger);Hatalı;Hata 52060
+T79;Ayrılma;Doğrudan INSERT: giriş tarihinden önce ayrılma (trigger);Hatalı;Hata 52061
+T80;Oda ve yatak;Kapasitesini aşan yatak ekleme (B201 kapasite 2);Hatalı;Hata 52080
+T81;Oda ve yatak;Oda kapasitesini yerleşik öğrenci sayısının altına düşürme;Hatalı;Hata 52090
+T82;Oda ve yatak;Dolu yatağı elle 'Bos' yapma;Hatalı;Hata 52083
+T83;Oda ve yatak;Dolu yatağı doğrudan bakıma alma;Hatalı;Hata 52082
+T84;Oda ve yatak;Boş yatağı bakıma alma ve kaydetme (usp_YatakBakimDurumu);Başarılı;Bakimda|1
+T85;Oda ve yatak;Dolu yatağı prosedürle bakıma alma;Hatalı;Hata 51141
+T86;Oda ve yatak;İçinde öğrenci olan odayı kapatma;Hatalı;Hata 52091
+T87;Personel;Personele görev atama (usp_PersonelGorevAta);Başarılı;1
+T88;Personel;Aynı görev atamasını tekrarlama;Hatalı;Hata 51090
+T89;Personel;Personeli pasifleştirme: görevleri de biter (2 tablo);Başarılı;0|0
+T90;Personel;Aynı T.C. ile personel ekleme;Hatalı;Hata 51101
+T91;Personel;Yeni personel ekleme;Başarılı;Test Personel|1
+T92;Rapor ve görünüm;Boş yatak raporu (tümü);Başarılı;13
+T93;Rapor ve görünüm;Boş yatak raporu (yalnızca erkek binaları);Başarılı;8
+T94;Rapor ve görünüm;Borçlu öğrenciler raporu;Başarılı;8|12800.00
+T95;Rapor ve görünüm;Var olmayan öğrencinin borç raporu;Hatalı;Hata 51130
+T96;Rapor ve görünüm;Oda değişikliği yapan öğrencinin konaklama geçmişi;Başarılı;2
+T97;Rapor ve görünüm;vw_AktifKonaklamalar satır sayısı;Başarılı;13
+T98;Rapor ve görünüm;vw_BorcDurumu toplam kalan borç;Başarılı;34600.00
+T99;Rapor ve görünüm;vw_YatakDurumu: dolu yatak sayısı ile aktif konaklama sayısı eşit;Başarılı;13|13

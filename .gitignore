@@ -1,0 +1,40 @@
+# Yerel bağlantı ve kimlik bilgileri
+ayarlar.json
+.env
+.env.*
+!.env.example
+*.pfx
+*.pem
+*.key
+
+# Python ve editörler
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+.vscode/
+.idea/
+.vs/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# SQL Server, kayıt dosyaları ve yerel çıktılar
+*.bak
+*.mdf
+*.ldf
+*.ndf
+*.bacpac
+*.trn
+*.log
+kurulum_log.txt
+*.csv
+!Test/Beklenen_Sonuclar.csv
+
+# Ders teslim dosyaları
+*.pdf
+*.docx
+*.zip
+*.mp4

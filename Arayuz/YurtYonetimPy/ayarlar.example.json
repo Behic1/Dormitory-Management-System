@@ -1,0 +1,3 @@
+{
+  "baglanti": "DRIVER={ODBC Driver 18 for SQL Server};SERVER=localhost\\SQLEXPRESS;DATABASE=YurtYonetimDB;Trusted_Connection=yes;TrustServerCertificate=yes"
+}
